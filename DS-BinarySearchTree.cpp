@@ -17,7 +17,7 @@ class Node{
 };
 
 Node* InsertIntoBST(Node* &root, int d){
-    if(root==NULL){
+    if(root == NULL){
         root = new Node(d);
         return root;
     }
@@ -31,7 +31,7 @@ Node* InsertIntoBST(Node* &root, int d){
 }
 
 bool SearchInBST(Node* root, int x){
-    if(root==NULL){
+    if(root == NULL){
         return false;
     }
     else if(root->data == x){
@@ -106,6 +106,9 @@ Node* DeleteFromBST(Node* root, int val){
     }
 }  
 //--------------------------------------------------------------------------------------------------------------------------------------
+// PROBLEM : Merge 2 BST's where m and n are number of nodes in BST 1 and 2
+// T.C = O(m+n)
+// S.C = O(m+n)
 void Inorder(Node* root, vector<int> &inorder){
     if(root==NULL){
         return;
@@ -117,7 +120,8 @@ void Inorder(Node* root, vector<int> &inorder){
 
 vector<int> MergeArray(vector<int>a, vector<int>b){
     vector<int>ans(a.size()+b.size());
-    int i = 0,j = 0;
+    int i = 0;
+    int j = 0;
     int k = 0;
     while(i < a.size() && j < b.size()){
         if(a[i]<b[j]){
@@ -152,15 +156,17 @@ Node* InorderToBST(int s, int e, vector<int> &in){
 }
 
 Node* MergeBST(Node* root1, Node* root2){
-    vector<int> bst1,bst2;
-    Inorder(root1, bst1);
-    Inorder(root2, bst2);
-    vector<int> mergedArray = MergeArray(bst1,bst2);
-    int start = 0;
-    int end = mergedArray.size()-1;
-    return InorderToBST(start, end, mergedArray);
+    vector<int> bst1,bst2; // Time: O(1), Space: O(N) and O(M)
+    Inorder(root1, bst1); // Time: O(N), Space: O(N)
+    Inorder(root2, bst2); // Time: O(M), Space: O(M)
+    vector<int> mergedArray = MergeArray(bst1,bst2); // Time: O(N+M), Space: O(N+M)
+    int start = 0, end = mergedArray.size()-1; // Time: O(1)
+    return InorderToBST(start, end, mergedArray); // Time: O(N+M), Space: O(log(N))
 }
 //--------------------------------------------------------------------------------------------------------------------------------------
+// PROBLEM : Merge 2 BST's (optimized) where m and n are number of nodes in BST 1 and 2; and h1 and h2 are heights of BST 1 and 2
+// T.C = O(m+n)
+// S.C = O(h1+h2)
 void ConvertIntoSortedDoubleLL(Node* root, Node* &head){
     if(root==NULL){
         return;
@@ -168,7 +174,7 @@ void ConvertIntoSortedDoubleLL(Node* root, Node* &head){
     ConvertIntoSortedDoubleLL(root->right, head);
     root->right = head;
     if(head!=NULL){
-        head->left= root;
+        head->left = root;
     }
     head = root;
     ConvertIntoSortedDoubleLL(root->left, head);
